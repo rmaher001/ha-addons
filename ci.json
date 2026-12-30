@@ -1,0 +1,1 @@
+{"test": ["uv", "run", "--no-project", "--python", "3.13", "--with-requirements", "requirements-test.txt", "python", "-m", "pytest", "-q", "tests"], "deploy": "none"}
