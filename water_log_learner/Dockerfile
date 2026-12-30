@@ -1,6 +1,6 @@
 # Python plus a pinned scikit-learn. To update, bump the pins and the version in
 # config.yaml, and say so in CHANGELOG.md.
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 RUN pip install --no-cache-dir numpy==2.5.5 scikit-learn==1.9.1
 
