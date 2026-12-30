@@ -1,0 +1,5 @@
+pytest==8.4.1
+PyYAML==6.0.2
+# as in water_log_learner/Dockerfile
+numpy==2.5.5
+scikit-learn==1.9.1

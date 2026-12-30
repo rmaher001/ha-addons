@@ -23,6 +23,13 @@ what is in git.
 
 ## Tests
 
-`pytest tests` pins each add-on's shape (the image pin, the labels, what is
-and is not mounted). The behaviour is proven on the box: the add-on's own
-log, and the lines arriving in the store.
+```sh
+uv run --no-project --python 3.13 --with-requirements requirements-test.txt python -m pytest -q tests
+```
+
+They pin each add-on's shape (the image pin, the labels, what is and is not mounted). The behaviour is
+proven on the box: the add-on's own log, and the lines arriving in the store.
+
+`main` takes no direct push: commit on a branch, push it, open a pull request (`gh pr create`), then
+`gh pr merge --auto --rebase`. GitHub merges it by itself when the check `test` is green
+(`.github/workflows/test.yml`).
