@@ -1,7 +1,7 @@
 # Grafana's official image, pinned to one release: the binary, its entrypoint
 # (/bin/alloy) and nothing else. To update, bump this tag and the version in
 # config.yaml, and say so in CHANGELOG.md.
-FROM grafana/alloy:v1.19.2
+FROM grafana/alloy:v1.23.0
 
 COPY config.alloy /etc/alloy/config.alloy
 COPY run.sh /run.sh
