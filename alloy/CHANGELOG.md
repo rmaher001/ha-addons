@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- Alloy 1.23.0, the version every other server here runs. Nothing else changed.
+
 ## 1.0.4
 
 - Lines go to the estate's log collector, which strips secrets before the
