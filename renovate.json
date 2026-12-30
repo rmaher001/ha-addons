@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The check `test` runs each new version",
+  "extends": [
+    "local>rmaher001/homelab-infra//renovate/tested"
+  ],
+  "packageRules": [
+    {
+      "description": "The versions the add-on ships: they move together with water_log_learner/Dockerfile and its config.yaml version, by hand; a test holds the two equal",
+      "matchPackageNames": [
+        "numpy",
+        "scikit-learn"
+      ],
+      "enabled": false
+    }
+  ]
+}

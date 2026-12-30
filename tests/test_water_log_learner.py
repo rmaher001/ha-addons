@@ -3,6 +3,7 @@ rmaher001/ha-automations#712). Spec: ha-automations
 docs/superpowers/specs/2026-11-17-water-log-labelling-learning-design.md, section 3."""
 import json
 import pathlib
+import re
 import sys
 
 import pytest
@@ -801,3 +802,12 @@ def test_unknown_rooms_need_the_sinks(tmp_path, monkeypatch):
 
     assert placed(True).get(odd["start"]) == "master"
     assert odd["start"] not in placed(False)
+
+
+def test_the_tests_use_the_versions_the_addon_ships():
+    """A model that passes here on another scikit-learn says nothing about the one in the add-on."""
+    root = pathlib.Path(__file__).resolve().parents[1]
+    pins = {"numpy", "scikit-learn"}
+    shipped = dict(re.findall(r"([\w-]+)==([\w.]+)", (root / "water_log_learner/Dockerfile").read_text()))
+    tested = dict(re.findall(r"^([\w-]+)==([\w.]+)", (root / "requirements-test.txt").read_text(), re.M))
+    assert {p: tested.get(p) for p in pins} == {p: shipped[p] for p in pins}
